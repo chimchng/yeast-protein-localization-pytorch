@@ -1,11 +1,17 @@
-#  Yeast Protein Localization Prediction with PyTorch
+# 🧬 Yeast Protein Localization Prediction with PyTorch
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
   <img src="https://img.shields.io/badge/scikit--learn-1.3%2B-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
   <img src="https://img.shields.io/badge/Status-Completed-2EA44F?style=for-the-badge" alt="Status" />
+    <a href="https://https://google.com">
+    <img src="https://img.shields.io/badge/Colab-Open_in_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Open In Colab" />
+  </a>
+
 </p>
+
+
 
 A modular **Multi-Layer Perceptron (MLP)** implementation in **PyTorch** designed to classify the cellular localization sites of *Saccharomyces cerevisiae* (yeast) proteins based on 8 biochemical sequence features from the public **UCI Machine Learning Repository** (`id=110`).
 
