@@ -27,6 +27,7 @@ def load_and_preprocess_data():
     y_encoded = encoder.fit_transform(y)
     class_names = encoder.classes_
 
+    # Stratified split before scaling to prevent data leakage
     X_train_raw, X_test_raw, y_train, y_test = train_test_split(
         X, y_encoded, test_size=0.2, random_state=42, stratify=y_encoded
     )
@@ -100,8 +101,8 @@ def save_plots(results: dict, y_true: np.ndarray, class_names: np.ndarray, outpu
     plt.figure(figsize=(10, 5))
     for name, res in results.items():
         plt.plot(res["val_losses"], label=name, linewidth=2)
-    plt.title("Comparación de Pérdida de Validación por Estrategia")
-    plt.xlabel("Época")
+    plt.title("Validation Loss Comparison by Strategy")
+    plt.xlabel("Epoch")
     plt.ylabel("Cross-Entropy Loss")
     plt.legend()
     plt.grid(alpha=0.3)
@@ -115,9 +116,9 @@ def save_plots(results: dict, y_true: np.ndarray, class_names: np.ndarray, outpu
 
     plt.figure(figsize=(9, 7))
     sns.heatmap(cm, annot=True, fmt="d", cmap="Blues", xticklabels=class_names, yticklabels=class_names)
-    plt.title(f"Matriz de Confusión - Mejor Modelo ({best_model_name})")
-    plt.xlabel("Predicción")
-    plt.ylabel("Valor Real")
+    plt.title(f"Confusion Matrix - Best Model ({best_model_name})")
+    plt.xlabel("Predicted Label")
+    plt.ylabel("True Label")
     plt.tight_layout()
     plt.savefig(os.path.join(output_dir, "confusion_matrix_best_model.png"), dpi=300)
     plt.close()
@@ -162,18 +163,18 @@ def main():
         results[name] = res
         summary_rows.append(
             {
-                "Estrategia": name,
+                "Strategy": name,
                 "Test Accuracy": f"{res['accuracy']*100:.2f}%",
                 "Macro F1-Score": f"{res['macro_f1']:.4f}",
             }
         )
 
     summary_df = pd.DataFrame(summary_rows)
-    print("\n=== Resumen de Resultados en Conjunto de Prueba ===")
+    print("\n=== Test Set Results Summary ===")
     print(summary_df.to_string(index=False))
 
     save_plots(results, y_test.numpy(), class_names)
-    print("\nGráficos guardados correctamente en la carpeta 'outputs/'.")
+    print("\nDiagnostic charts successfully saved to 'outputs/'.")
 
 if __name__ == "__main__":
     main()
