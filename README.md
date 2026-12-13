@@ -1,17 +1,19 @@
 #  Yeast Protein Localization Prediction with PyTorch
 
-![Python](https://shields.io)
-![PyTorch](https://shields.io)
-![scikit-learn](https://shields.io)
-![Status](https://shields.io)
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
+  <img src="https://img.shields.io/badge/scikit--learn-1.3%2B-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/Status-Completed-2EA44F?style=for-the-badge" alt="Status" />
+</p>
 
 A modular **Multi-Layer Perceptron (MLP)** implementation in **PyTorch** designed to classify the cellular localization sites of *Saccharomyces cerevisiae* (yeast) proteins based on 8 biochemical sequence features from the public **UCI Machine Learning Repository** (`id=110`).
 
 ---
 
-## 📊 Dataset & Automated Fetching
+##  Dataset & Automated Fetching
 
-No local `.csv` file is required to run this repository. The training pipeline (`src/train.py`) automatically fetches the original **Yeast Dataset (`id=110`)** directly from the public [UCI Machine Learning Repository](https://uci.edu) via the official `ucimlrepo` Python package:
+No local `.csv` file is required to run this repository. The training pipeline (`src/train.py`) automatically fetches the original **Yeast Dataset (`id=110`)** directly from the public <a href="https://archive.ics.uci.edu/dataset/110/yeast">UCI Machine Learning Repository</a> via the official `ucimlrepo` Python package:
 
 * **Samples:** 1,484 protein instances across 10 intracellular localization sites (`CYT`, `NUC`, `MIT`, `ME3`, `ME2`, `ME1`, `EXC`, `VAC`, `POX`, `ERL`).
 * **Features:** 8 continuous biochemical attributes derived from amino acid sequences (`mcg`, `gvh`, `alm`, `mit`, `erl`, `pox`, `vac`, `nuc`).
@@ -23,11 +25,11 @@ No local `.csv` file is required to run this repository. The training pipeline (
 *  **Zero Data Leakage:** Applies stratified train/test splitting (`80% / 20%`) *before* fitting `StandardScaler`, ensuring validation metrics reflect true out-of-sample generalization.
 *  **Class Imbalance Handling:** Addresses severe class skewness (e.g., `CYT` and `NUC` vs. rare compartments) by combining **Inverse Class-Weighted Cross-Entropy Loss** with **Macro F1-Score** evaluation.
 *  **Regularization Benchmarking:** Compares a baseline feedforward network against **Dropout (`p=0.3`)**, **L2 Weight Decay (`1e-3`)**, and **Class-Weighted** training strategies.
-* 📊 **Automated Diagnostics:** Automatically fetches the dataset, trains all four experimental setups, prints a comparative summary table, and exports high-resolution validation curves and confusion matrices.
+*  **Automated Diagnostics:** Automatically fetches the dataset, trains all four experimental setups, prints a comparative summary table, and exports high-resolution validation curves and confusion matrices.
 
 ---
 
-##  Project Structure
+## 📂 Project Structure
 
 ```text
 yeast-protein-localization-pytorch/
@@ -55,7 +57,7 @@ yeast-protein-localization-pytorch/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
+   git clone https://https://github.com
    cd yeast-protein-localization-pytorch
    ```
 
@@ -72,6 +74,7 @@ yeast-protein-localization-pytorch/
 
 ---
 
-## 📝 Attribution & Context
+##  Academic Attribution & Dataset Source
 
-Developed and structured as an independent portfolio project, building upon foundational coursework in neural network optimization, regularization, and multi-class tabular modeling with PyTorch.
+* **Academic Context:** This project was independently re-engineered and expanded for portfolio purposes based on laboratory exercises and coursework from my university studies in Deep Learning and PyTorch.
+* **Dataset Source:** Uses the public **Yeast Dataset** (`id=110`) hosted by the <a href="https://archive.ics.uci.edu/dataset/110/yeast">UCI Machine Learning Repository</a> (originally contributed by Kenta Nakai & Paul Horton).
