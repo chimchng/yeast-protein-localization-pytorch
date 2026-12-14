@@ -63,7 +63,7 @@ yeast-protein-localization-pytorch/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://https://github.com
+   git clone https://github.com
    cd yeast-protein-localization-pytorch
    ```
 
